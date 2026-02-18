@@ -1,0 +1,404 @@
+/* ============================= */
+/* LOGIN CONTAINER (Below Navbar) */
+/* ============================= */
+
+.login-container {
+  width: 100%;
+  min-height: calc(100vh - 70px); /* adjust if navbar height differs */
+  margin-top: 70px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ============================= */
+/* BACKGROUND */
+/* ============================= */
+
+.background-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom right, #111827, #581c87, #fbbf24);
+}
+
+/* ============================= */
+/* STARS */
+/* ============================= */
+
+.stars,
+.stars2,
+.stars3 {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  animation: twinkle 3s infinite;
+}
+
+.stars {
+  box-shadow:
+    100px 200px white,
+    300px 100px white,
+    500px 300px white,
+    700px 150px white,
+    200px 400px white,
+    600px 250px white,
+    150px 50px white,
+    450px 350px white,
+    800px 100px white,
+    250px 150px white,
+    550px 450px white,
+    350px 250px white,
+    50px 300px white,
+    650px 50px white,
+    400px 400px white;
+}
+
+.stars2 {
+  animation-delay: 1s;
+  box-shadow:
+    200px 150px white,
+    400px 250px white,
+    600px 100px white,
+    100px 350px white,
+    500px 200px white,
+    300px 450px white,
+    700px 300px white,
+    150px 100px white,
+    450px 150px white;
+}
+
+.stars3 {
+  animation-delay: 2s;
+  box-shadow:
+    350px 50px white,
+    150px 250px white,
+    550px 350px white,
+    250px 100px white,
+    650px 200px white,
+    450px 300px white;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ============================= */
+/* FLOATING ORBS */
+/* ============================= */
+
+.knowledge-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(251, 191, 36, 0.8),
+    rgba(217, 119, 6, 0.3)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.6);
+  animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+#orb-1 {
+  top: 30%;
+  left: 10%;
+  animation-delay: 0s;
+}
+#orb-2 {
+  top: 20%;
+  right: 15%;
+  animation-delay: 1s;
+}
+#orb-3 {
+  top: 60%;
+  left: 5%;
+  animation-delay: 2s;
+}
+#orb-4 {
+  top: 70%;
+  right: 10%;
+  animation-delay: 3s;
+}
+#orb-5 {
+  top: 40%;
+  right: 5%;
+  animation-delay: 4s;
+}
+
+/* ============================= */
+/* FORM WRAPPER */
+/* ============================= */
+
+.form-wrapper {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 2;
+}
+
+.form-card {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  max-height: 100vh;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ============================= */
+/* FORM HEADER */
+/* ============================= */
+
+.form-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.form-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+}
+
+.form-subtitle {
+  color: #fbbf24;
+  font-size: 1rem;
+}
+
+/* ============================= */
+/* FORM FIELDS */
+/* ============================= */
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* ============================= */
+/* INPUTS */
+/* ============================= */
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-label {
+  color: white;
+  font-size: 0.875rem;
+  margin-bottom: 0.4rem;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.input-field::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input-field:focus {
+  outline: none;
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 10px #fbbf24;
+}
+
+/* ============================= */
+/* FORGOT PASSWORD */
+/* ============================= */
+
+.forgot-password-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.forgot-password-link {
+  background: none;
+  border: none;
+  color: #fbbf24;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.forgot-password-link:hover {
+  color: #fde68a;
+  text-decoration: underline;
+}
+
+/* ============================= */
+/* BUTTON */
+/* ============================= */
+
+#submit-button {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.85rem;
+  background: linear-gradient(to right, #fbbf24, #d97706);
+  color: #111827;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#submit-button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
+}
+
+/* =============Divider text================ */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 2rem 0 1.5rem 0;
+  gap: 0.75rem;
+}
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.divider-text {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* ============================= */
+/* SOCIAL BUTTONS */
+/* ============================= */
+
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+#social-button{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 20%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+#social-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.social-icon {
+  width: 20px;
+  height: 20px;
+  
+}
+#google-button:hover {
+  border-color: #4285f4;
+}
+#facebook-button:hover {
+  border-color: #1877f2;
+}
+#linkedin-button:hover {
+  border-color: #0a66c2;
+}
+/* ============================= */
+/* SIGNUP LINK */
+/* ============================= */
+
+.signup-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.link {
+  color: #fbbf24;
+  text-decoration: underline;
+}
+
+.link:hover {
+  color: #fde68a;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 640px) {
+  .form-card {
+    padding: 1.8rem 1.5rem;
+  }
+
+  .form-title {
+    font-size: 1.8rem;
+  }
+
+  .orb {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  #social-button {
+    font-size: 0.9rem;
+  }
+}
