@@ -1,0 +1,917 @@
+/* Main Container */
+.homepage-container {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Wrapper */
+.background-wrapper {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to bottom right, #0f172a, #581c87, #f59e0b);
+  z-index: 0;
+}
+
+/* Stars Animation */
+.stars, .stars2, .stars3 {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  box-shadow: 
+    100px 200px white, 300px 100px white, 500px 300px white,
+    700px 150px white, 200px 400px white, 600px 250px white,
+    150px 50px white, 450px 350px white, 800px 100px white,
+    250px 150px white, 550px 450px white, 350px 250px white,
+    50px 300px white, 650px 50px white, 400px 400px white,
+    180px 320px white, 480px 180px white, 720px 380px white,
+    900px 220px white, 1100px 350px white, 1300px 180px white;
+  animation: twinkle 3s infinite;
+}
+
+.stars2 {
+  animation-delay: 1s;
+  box-shadow: 
+    200px 150px white, 400px 250px white, 600px 100px white,
+    100px 350px white, 500px 200px white, 300px 450px white,
+    700px 300px white, 150px 100px white, 450px 150px white,
+    350px 400px white, 550px 50px white, 250px 280px white,
+    850px 180px white, 1050px 280px white, 1250px 120px white;
+}
+
+.stars3 {
+  animation-delay: 2s;
+  box-shadow: 
+    350px 50px white, 150px 250px white, 550px 350px white,
+    250px 100px white, 650px 200px white, 450px 300px white,
+    320px 180px white, 580px 420px white, 120px 140px white,
+    950px 320px white, 1150px 140px white, 1350px 240px white;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* 3D Path Container */
+.path-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 350px;
+  display: flex;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.path-segment {
+  flex: 1;
+  position: relative;
+  transform-origin: bottom;
+}
+
+.dark-path {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+  animation: pathGlow1 4s infinite alternate;
+}
+
+.transition-path {
+  background: linear-gradient(to top, rgba(88, 28, 135, 0.7), transparent);
+  animation: pathGlow2 4s infinite alternate;
+}
+
+.light-path {
+  background: linear-gradient(to top, rgba(245, 158, 11, 0.5), transparent);
+  animation: pathGlow3 4s infinite alternate;
+}
+
+@keyframes pathGlow1 {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes pathGlow2 {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes pathGlow3 {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+/* Knowledge Orbs */
+.knowledge-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.9), rgba(217, 119, 6, 0.4));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 15px rgba(251, 191, 36, 1);
+  box-shadow: 0 0 40px rgba(251, 191, 36, 0.7);
+  animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(10deg); }
+}
+
+.#orb-1 {
+  width: 60px;
+  height: 60px; 
+  top: 30%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+#orb-2 {
+  width: 60px;
+  height: 60px;
+  top: 20%;
+  right: 15%;
+  animation-delay: 1s;
+}
+
+#orb-3 {
+  width: 60px;
+  height: 60px;
+  top: 60%;
+  left: 5%;
+  animation-delay: 2s;
+}
+
+#orb-4 {
+  width: 60px;
+  height: 60px;
+  top: 70%;
+  right: 10%;
+  animation-delay: 3s;
+}
+
+#orb-5 {
+  top: 40%;
+  right: 5%;
+  animation-delay: 4s;
+}
+#orb-6 {
+  width: 60px;
+  height: 60px;
+  top: 50%;
+  left: 20%;
+  animation-delay: 5s;
+}
+#orb-7 {
+  width: 60px;
+  height: 60px;
+  top: 30%;
+  right: 25%;
+  animation-delay: 6s;
+}
+#orb-8 {
+  width: 60px;
+  height: 60px;
+  top: 70%;
+  left: 15%;
+  animation-delay: 7s;
+}
+/* Main Content */
+.main-content {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 0 2rem 0;
+}
+
+.door-section {
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+.main-title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 30px rgba(251, 191, 36, 0.6);
+  animation: titleGlow 3s infinite alternate;
+  letter-spacing: -1px;
+  padding: 0 2rem;
+}
+
+@keyframes titleGlow {
+  0%, 100% { 
+    text-shadow: 0 0 30px rgba(251, 191, 36, 0.6);
+    transform: scale(1);
+  }
+  50% { 
+    text-shadow: 0 0 50px rgba(251, 191, 36, 0.9);
+    transform: scale(1.02);
+  }
+}
+
+.main-subtitle {
+  font-size: 1.75rem;
+  color: #fbbf24;
+  margin-bottom: 4rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  padding: 0 2rem;
+}
+
+/* Door Container - Full Width */
+.door-container {
+  position: static;
+  width: 95%;
+  height: 85vh;
+  margin: 0 auto;
+  perspective: 2500px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.door-container:hover:not(.opening) {
+  transform: scale(1.02);
+}
+
+/* Ornate Door Frame */
+.door-frame {
+  position: absolute;
+  inset: -30px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.door-frame-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, #5e402a, #78350f);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 
+    0 -6px 20px rgba(251, 191, 36, 0.4),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+
+.frame-decoration {
+  width: 100px;
+  height: 20px;
+  background: linear-gradient(90deg, #fbbf24, #d97706);
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+}
+
+.frame-center-ornament {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, #fbbf24, #d97706);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 0 30px rgba(251, 191, 36, 0.8),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+  border: 4px solid #92400e;
+}
+
+.center-symbol {
+  font-size: 36px;
+  color: #1f2937;
+  animation: symbolPulse 2s infinite;
+}
+
+@keyframes symbolPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.door-frame-left,
+.door-frame-right {
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  width: 30px;
+  background: linear-gradient(to right, #b45309, #78350f);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+}
+
+.door-frame-left {
+  left: 0;
+  box-shadow: -6px 0 20px rgba(251, 191, 36, 0.4), inset 4px 0 10px rgba(0, 0, 0, 0.4);
+}
+
+.door-frame-right {
+  right: 0;
+  background: linear-gradient(to left, #b45309, #78350f);
+  box-shadow: 6px 0 20px rgba(251, 191, 36, 0.4), inset -4px 0 10px rgba(0, 0, 0, 0.4);
+}
+
+.frame-pattern {
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 40px,
+    rgba(251, 191, 36, 0.2) 40px,
+    rgba(251, 191, 36, 0.2) 42px
+  );
+}
+
+.door-frame-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: linear-gradient(to top, #78350f, #92400e);
+  box-shadow: 
+    0 6px 20px rgba(251, 191, 36, 0.3),
+    inset 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Door Panels */
+.door-left-panel,
+.door-right-panel {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, #78350f 0%, #451a03 50%, #78350f 100%);
+  border: 4px solid #92400e;
+  transition: transform 2.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform-style: preserve-3d;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.door-left-panel {
+  left: 0;
+  transform-origin: left center;
+  border-radius: 15px 0 0 15px;
+  box-shadow: 
+    inset 6px 0 30px rgba(0, 0, 0, 0.6),
+    inset 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.door-right-panel {
+  right: 0;
+  transform-origin: right center;
+  border-radius: 0 15px 15px 0;
+  box-shadow: 
+    inset -6px 0 30px rgba(0, 0, 0, 0.6),
+    inset 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.door-container.opening .door-left-panel {
+  transform: rotateY(-130deg);
+}
+
+.door-container.opening .door-right-panel {
+  transform: rotateY(130deg);
+}
+
+/* Door Panel Content */
+.door-panel-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Decorative Panels */
+.decorative-panel {
+  width: 80%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.panel-border {
+  border: 3px solid rgba(251, 191, 36, 0.4);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 
+    0 0 20px rgba(251, 191, 36, 0.3),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.panel-design {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.design-line {
+  width: 80%;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #fbbf24, transparent);
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.design-circle {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #fbbf24;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 15px rgba(251, 191, 36, 0.6),
+    inset 0 0 15px rgba(251, 191, 36, 0.3);
+}
+
+/* Door Ornament */
+.door-ornament {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150px;
+  height: 150px;
+}
+
+.ornament-outer-ring {
+  position: absolute;
+  inset: 0;
+  border: 5px solid #fbbf24;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 30px rgba(251, 191, 36, 0.8),
+    inset 0 0 30px rgba(251, 191, 36, 0.4);
+  animation: ringPulse 3s infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 30px rgba(251, 191, 36, 0.8),
+      inset 0 0 30px rgba(251, 191, 36, 0.4);
+  }
+  50% {
+    box-shadow: 
+      0 0 50px rgba(251, 191, 36, 1),
+      inset 0 0 50px rgba(251, 191, 36, 0.6);
+  }
+}
+
+.ornament-middle-ring {
+  position: absolute;
+  inset: 20px;
+  border: 4px solid #d97706;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.2), transparent);
+}
+
+.ornament-inner {
+  position: absolute;
+  inset: 40px;
+  border: 3px solid #fbbf24;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.3), rgba(217, 119, 6, 0.3));
+}
+
+.ornament-center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #fbbf24, #d97706);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.9);
+  animation: centerDotGlow 2s infinite;
+}
+
+@keyframes centerDotGlow {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* Door Engravings */
+.door-engravings {
+  position: absolute;
+  top: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.left-engravings {
+  right: 15%;
+}
+
+.right-engravings {
+  left: 15%;
+}
+
+.engraving {
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(to right, transparent, rgba(251, 191, 36, 0.4), transparent);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+/* Center Lock Container */
+.door-lock-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.lock-ornament {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.lock-ring-outer {
+  position: absolute;
+  inset: 0;
+  border: 6px solid #fbbf24;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 40px rgba(251, 191, 36, 0.9),
+    inset 0 0 40px rgba(251, 191, 36, 0.5);
+  animation: lockRingPulse 2s infinite;
+}
+
+@keyframes lockRingPulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 40px rgba(251, 191, 36, 0.9),
+      inset 0 0 40px rgba(251, 191, 36, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 
+      0 0 60px rgba(251, 191, 36, 1),
+      inset 0 0 60px rgba(251, 191, 36, 0.7);
+    transform: scale(1.05);
+  }
+}
+
+.lock-ring-middle {
+  position: absolute;
+  inset: 20px;
+  border: 4px solid #d97706;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 53, 15, 0.8), rgba(69, 26, 3, 0.9));
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+.lock-ring-inner {
+  position: absolute;
+  inset: 40px;
+  border: 3px solid #92400e;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #78350f, #451a03);
+}
+
+/* Lock Button */
+.lock-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 
+    0 0 30px rgba(251, 191, 36, 0.8),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.lock-button:hover:not(.unlocking) {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 
+    0 0 50px rgba(251, 191, 36, 1),
+    inset 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+.lock-button.unlocking {
+  animation: unlockRotate 2s ease-out;
+}
+
+@keyframes unlockRotate {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.lock-icon {
+  width: 40px;
+  height: 40px;
+  color: #1f2937;
+}
+
+.lock-text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1f2937;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Light Behind Door */
+.door-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(251, 191, 36, 0.9) 0%,
+    rgba(251, 191, 36, 0.6) 30%,
+    rgba(245, 158, 11, 0.4) 50%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 2s;
+  z-index: 1;
+}
+
+.door-container.opening .door-light {
+  opacity: 1;
+  animation: lightExpand 2s forwards;
+}
+
+@keyframes lightExpand {
+  0% { transform: scale(0.8); }
+  100% { transform: scale(1.5); }
+}
+
+.light-rays {
+  position: absolute;
+  inset: 0;
+}
+
+.ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(251, 191, 36, 0.8), transparent);
+  transform-origin: top center;
+  animation: rayRotate 8s linear infinite;
+}
+
+.ray-1 { transform: translate(-50%, -50%) rotate(0deg); animation-delay: 0s; }
+.ray-2 { transform: translate(-50%, -50%) rotate(72deg); animation-delay: 0.5s; }
+.ray-3 { transform: translate(-50%, -50%) rotate(144deg); animation-delay: 1s; }
+.ray-4 { transform: translate(-50%, -50%) rotate(216deg); animation-delay: 1.5s; }
+.ray-5 { transform: translate(-50%, -50%) rotate(288deg); animation-delay: 2s; }
+
+@keyframes rayRotate {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Door Shadow */
+.door-shadow {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 98%;
+  height: 40px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.7), transparent);
+  border-radius: 50%;
+}
+
+/* Portal Message */
+.portal-message {
+  margin-top: 3rem;
+  animation: fadeInUp 1s forwards;
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portal-text {
+  font-size: 2rem;
+  color: #fbbf24;
+  text-shadow: 0 0 30px rgba(251, 191, 36, 1);
+  animation: textPulse 2s infinite;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes textPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.loading-dots {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  background: #fbbf24;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 1);
+  animation: dotBounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% { 
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% { 
+    transform: scale(1.4);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .door-container {
+    max-width: 1000px;
+    height: 75vh;
+  }
+
+  .main-title {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding-top: 5rem;
+  }
+
+  .main-title {
+    font-size: 2.5rem;
+  }
+
+  .main-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .door-container {
+    height: 70vh;
+    max-height: 600px;
+  }
+
+  .door-ornament {
+    width: 100px;
+    height: 100px;
+  }
+
+  .lock-ornament {
+    width: 150px;
+    height: 150px;
+  }
+
+  .lock-button {
+    width: 90px;
+    height: 90px;
+  }
+
+  .lock-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .lock-text {
+    font-size: 0.75rem;
+  }
+
+  .orb {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+
+  .portal-text {
+    font-size: 1.5rem;
+  }
+
+  .frame-center-ornament {
+    width: 60px;
+    height: 60px;
+  }
+
+  .center-symbol {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2rem;
+    padding: 0 1rem;
+  }
+
+  .main-subtitle {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .door-container {
+    height: 60vh;
+  }
+
+  .door-ornament {
+    width: 80px;
+    height: 80px;
+  }
+
+  .lock-ornament {
+    width: 120px;
+    height: 120px;
+  }
+
+  .lock-button {
+    width: 70px;
+    height: 70px;
+  }
+
+  .lock-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .lock-text {
+    font-size: 0.65rem;
+  }
+
+  .orb {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .decorative-panel {
+    width: 90%;
+  }
+
+  .design-circle {
+    width: 30px;
+    height: 30px;
+  }
+}
